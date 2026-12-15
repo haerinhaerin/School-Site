@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>오늘의 급식 · 시간표</title>
+<meta name="description" content="우리 학교 오늘의 급식과 시간표를 한눈에 확인하세요." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">🏫</span>
+      <div class="brand-text">
+        <strong id="schoolName">학교 이름</strong>
+        <span class="brand-sub">오늘의 급식 · 시간표</span>
+      </div>
+    </div>
+
+    <nav class="day-tabs" id="dayTabs" aria-label="요일 선택">
+      <!-- JS가 월~금 탭을 채워 넣습니다 -->
+    </nav>
+
+    <div class="today-date" id="todayDate">-- </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- 급식 영수증 카드 -->
+    <section class="ticket" id="mealCard" aria-labelledby="mealTitle">
+      <div class="ticket-notch top"></div>
+
+      <div class="ticket-head">
+        <span class="eyebrow">TODAY'S MENU</span>
+        <h1 id="mealTitle">오늘의 급식</h1>
+      </div>
+
+      <div class="ticket-body" id="mealList">
+        <p class="placeholder">급식 정보를 불러오는 중이에요…</p>
+      </div>
+
+      <div class="ticket-foot">
+        <span id="mealKcal">-- kcal</span>
+        <span class="ticket-code">NEIS · MEAL</span>
+      </div>
+
+      <div class="ticket-notch bottom"></div>
+    </section>
+
+    <!-- 시간표 카드 -->
+    <section class="timetable" aria-labelledby="ttTitle">
+      <div class="section-head">
+        <span class="eyebrow">CLASS SCHEDULE</span>
+        <h2 id="ttTitle">오늘의 시간표</h2>
+      </div>
+
+      <ol class="period-list" id="periodList">
+        <li class="placeholder">시간표를 불러오는 중이에요…</li>
+      </ol>
+    </section>
+
+    <!-- 주간 시간표 -->
+    <section class="week" aria-labelledby="weekTitle">
+      <button class="week-toggle" id="weekToggle" aria-expanded="false" aria-controls="weekGrid">
+        <span class="eyebrow">WEEKLY VIEW</span>
+        <h2 id="weekTitle">주간 시간표 펼쳐보기</h2>
+        <span class="chevron">⌄</span>
+      </button>
+
+      <div class="week-grid" id="weekGrid" hidden>
+        <p class="placeholder">탭을 눌러 주간 시간표를 불러오세요.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footnote">
+    <p>데이터 출처: <a href="https://open.neis.go.kr" target="_blank" rel="noopener">NEIS 교육정보 개방포털</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
